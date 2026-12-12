@@ -1,0 +1,7 @@
+id,company,role,package_lpa,min_cgpa,max_backlogs,branches,deadline,drive_date,apply_link,details
+D101,Nimbus Labs (sample),Software Engineer,7.5,7.5,0,CSE;IT,2027-03-10,2027-03-18,https://example.com/apply/d101,Online coding test then two technical interviews and HR
+D102,Orbit Systems (sample),Graduate Engineer Trainee,4.5,6.0,1,ALL,2027-03-15,2027-03-22,https://example.com/apply/d102,Aptitude test group discussion and one interview
+D103,Zenith Analytics (sample),Data Analyst,6.8,7.0,0,CSE;IT;ECE,2027-03-20,2027-03-29,https://example.com/apply/d103,SQL and statistics test then case study and interview
+D104,Kestrel Core (sample),Embedded Systems Engineer,5.8,6.5,0,ECE;EEE,2027-04-02,2027-04-10,https://example.com/apply/d104,Technical test on microcontrollers then two interviews
+D105,Meridian Infra (sample),Site Engineer,4.2,6.0,2,CE;ME,2027-04-08,2027-04-16,https://example.com/apply/d105,Written test then technical and HR interview
+D106,Brightwave Solutions (sample),Technical Support Associate,3.6,5.5,2,ALL,2027-05-01,2027-05-09,https://example.com/apply/d106,Communication assessment then one interview
