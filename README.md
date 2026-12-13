@@ -1,86 +1,60 @@
-🎓 Campus Placement WhatsApp Bot
+# 🎓 Campus Placement WhatsApp Bot
 
 A WhatsApp assistant that helps students find the campus drives they are eligible for, and lets the placement cell manage drives by editing a spreadsheet.
 
----
+## Demo
 
-🎬 Demo
+[▶ Watch the 75-second demo](PASTE-VIDEO-LINK-HERE)
 
-Paste your demo video link and add 3–4 screenshots here.
+_(Voiceover is AI-generated. All data shown is fictional sample data.)_
 
----
+## What it does
 
-✨ What It Does
+- **Student onboarding:** collects name, branch, CGPA and backlogs in chat, after telling the student what data is saved
+- **Rule-based eligibility engine:** lists only the drives a student qualifies for; applying is refused for ineligible students. Eligibility is plain code, never left to an AI
+- **Drive interest:** students note interest and get the official registration link and deadline
+- **FAQ answers:** answered from a college-managed file
+- **Human handoff:** questions the bot can't answer go to the placement officer
+- **Easy management:** the placement officer edits `drives.csv` and `faq.txt`; changes apply without a restart
+- **Data deletion:** students can remove their data with one command (`delete my data`)
 
-- Student Onboarding: Onboards students through chat, collecting their name, branch, CGPA, and backlogs, with a consent notice.
-- Rule-Based Eligibility Engine: Lists only the drives a student qualifies for. Applying is refused for ineligible students. Eligibility is handled by plain code, never left to an AI.
-- Drive Interest & Registration: Students can note interest in a drive and receive the official registration link and deadline.
-- Placement FAQs: Answers placement-related questions using a college-managed file.
-- Human Handoff: Hands off to the placement officer when the bot cannot answer.
-- Easy Drive Management: The placement officer updates "drives.csv" and "faq.txt"; changes go live without restarting the application.
-- Data Deletion: Students can delete their data with one command: "delete my data".
+## Design decisions
 
----
+- **Deterministic first, AI second.** Eligibility and applications are plain code, so answers about a student's career are never guessed. The optional Gemini layer only answers FAQ-style questions, is told to answer strictly from the provided data, and hands off when unsure.
+- **Works with no AI cost.** If no API key is set, or the API fails or hits a limit, the bot falls back to keyword matching on the FAQ file, then to human handoff.
+- **Reliability and safety:** webhook signature verification (`X-Hub-Signature-256`), duplicate-message handling for Meta's retries, a daily limit on free-text questions per user, and input validation during onboarding.
+- **Model choice:** I timed several Gemini models; the default I first tried took 38 seconds per reply, so I switched to a lighter one that replies in about 1.3 seconds.
 
-🧠 Design Decisions
+## Tech stack
 
-Deterministic First, AI Second
+| Technology         | Purpose                      |
+| ------------------ | ---------------------------- |
+| Python             | Application logic            |
+| FastAPI            | Web framework and webhook    |
+| WhatsApp Cloud API | Messaging                    |
+| SQLite             | Student and application data |
+| Gemini API         | Optional FAQ answers         |
 
-Eligibility and applications are handled using plain code so answers about a student's career are never guessed.
+## Run it locally
 
-The optional LLM layer (Gemini) only answers FAQ-style questions. It is instructed to answer strictly from the provided data and hand off to a human when unsure.
+1. Install dependencies:
+   ```
+   pip install -r requirements.txt
+   ```
+2. Copy `.env.example` to `.env` and fill in the values.
+3. Start the app:
+   ```
+   uvicorn app:app --port 8000
+   ```
+4. Expose it with a tunnel (for example Cloudflare Tunnel) and set the webhook URL to `https://<your-tunnel-url>/webhook` in the Meta developer dashboard, subscribing to `messages`.
 
-Zero AI Cost Option
+## Data and status
 
-The bot works without AI costs. If no API key is configured, or the API fails or reaches a usage limit, the bot falls back to keyword matching against the FAQ file, followed by human handoff when needed.
+All drives, companies and FAQ content in this repository are **fictional sample data**.
 
-Reliability & Safety
+**Status:** working prototype tested on the WhatsApp test number. Not deployed for real users.
 
-- Webhook signature verification using "X-Hub-Signature-256"
-- Duplicate message handling for Meta's retries
-- Per-user daily rate limiting on AI calls
-- Input validation during student onboarding
-
----
-
-🛠️ Tech Stack
-
-Technology| Purpose
-Python| Application logic
-FastAPI| Web application framework
-WhatsApp Cloud API| WhatsApp messaging integration
-SQLite| Data storage
-Gemini API| Optional AI-powered FAQ responses
-
----
-
-🚀 Run It Locally
-
-1. Install dependencies
-
-pip install -r requirements.txt
-
-2. Configure environment variables
-
-Copy ".env.example" to ".env" and fill in the required values.
-
-3. Start the application
-
-uvicorn app:app --port 8000
-
-4. Configure the webhook
-
-Expose the application using a tunnel (for example, Cloudflare Tunnel) and set the webhook URL to "https://<your-tunnel-url>/webhook" in the Meta developer dashboard, subscribing to "messages".
-
----
-
-📊 Data & Status
-
-All drives, companies, and FAQ content in this repository are fictional sample data.
-
-Status: Working prototype tested on the WhatsApp test number. Not deployed for real users.
-
-Before a Real Launch
+Before a real launch it would need:
 
 - A college-owned WhatsApp Business account
 - A permanent access token
@@ -88,11 +62,6 @@ Before a Real Launch
 - Approved message templates for reminders
 - A data protection review
 
----
+## Possible next steps
 
-🔮 Possible Next Steps
-
-- Deadline reminders via approved templates
-- An admin dashboard
-- Resume upload and shortlisting
-- Placement analytics
+Deadline reminders via approved templates, an admin dashboard, resume upload and shortlisting, and placement analytics.
