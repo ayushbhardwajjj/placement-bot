@@ -4,7 +4,7 @@ A WhatsApp assistant that helps students find the campus drives they are eligibl
 
 ## Demo
 
-[▶ Watch the 75-second demo](PASTE-VIDEO-LINK-HERE)
+[▶ Watch the 75-second demo](https://drive.google.com/file/d/1H7pQfOlXet8UJxlwKIJM-WvpMAEkKWf8/view?usp=sharing)
 
 _(Voiceover is AI-generated. All data shown is fictional sample data.)_
 
